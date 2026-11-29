@@ -112,9 +112,9 @@ export const VOTE_RESULT: {
 	noVotes: number | null;
 	turnoutPercent: number | null;
 } = {
-	yesVotes: null,
-	noVotes: null,
-	turnoutPercent: null,
+	yesVotes: 999,
+	noVotes: 1546,
+	turnoutPercent: 68.48,
 };
 
 export const NAV_LINKS = [
