@@ -1,7 +1,7 @@
 ---
 // Vote result on the homepage. Only rendered once both vote counts are
 // set in VOTE_RESULT in src/consts.ts.
-import { VOTE_RESULT } from '../consts';
+import { AFTER_VOTE_TIMELINE, VOTE_RESULT } from '../consts';
 
 const { yesVotes, noVotes, turnoutPercent } = VOTE_RESULT;
 const hasResult = yesVotes !== null && noVotes !== null && yesVotes + noVotes > 0;
@@ -13,15 +13,17 @@ const percent = hasResult ? ((accepted ? yesVotes! : noVotes!) / total) * 100 : 
 // Swiss formatting: 1’234 for votes, 54,32 for percentages.
 const formatVotes = (n: number) => new Intl.NumberFormat('de-CH').format(n).replace(/'/g, '’');
 const formatPercent = (n: number) => n.toFixed(2).replace('.', ',');
+const dateFormatter = new Intl.DateTimeFormat('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+const formatDate = (iso: string) => dateFormatter.format(new Date(`${iso}T12:00:00`));
 ---
 
 {hasResult && (
 	<section class={`vote-result ${accepted ? 'is-yes' : 'is-no'}`} aria-labelledby="abstimmungsresultat">
 		<div class="wrap narrow">
-			<p class="vote-result-badge">{accepted ? 'Vorlage angenommen' : 'Vorlage abgelehnt'}</p>
-			<h2 id="abstimmungsresultat">
-				{accepted ? 'Wangen sagt Ja zur Schulanlage «Am Buechberg»' : 'Wangen sagt Nein zur Schulanlage «Am Buechberg»'}
-			</h2>
+			<p class="vote-result-badge">{accepted ? 'Vorlage angenommen' : 'Abstimmung vom 29. November 2026'}</p>
+			<h1 id="abstimmungsresultat">
+				{accepted ? 'Wangen sagt Ja zur Schulanlage «Am Buechberg»' : 'Die Schulanlage «Am Buechberg» wurde abgelehnt'}
+			</h1>
 			<p class="vote-result-numbers">
 				<strong>{formatPercent(percent)} % {accepted ? 'Ja' : 'Nein'}</strong>
 				<span aria-hidden="true"> · </span>
@@ -44,7 +46,7 @@ const formatPercent = (n: number) => n.toFixed(2).replace('.', ',');
 						Wir freuen uns über das Ja und danken allen, die abgestimmt haben.
 						Ein besonderer Dank gilt allen, die <a href="/unterstuetzer/">mit ihrem
 						Namen öffentlich zum Projekt gestanden</a> sind, in den <a
-						href="#eine-minute-fuer-wangen">Videos</a> mitgemacht, <a
+						href="/rueckblick/#eine-minute-fuer-wangen">Videos</a> mitgemacht, <a
 						href="/medien/">Leserbriefe</a> geschrieben, Flyer verteilt oder
 						Plakate aufgestellt haben. Ebenso danken wir den Spenderinnen und
 						Spendern, ohne die es weder Flyer und Plakate noch die Einsendungen an
@@ -74,43 +76,38 @@ const formatPercent = (n: number) => n.toFixed(2).replace('.', ',');
 			) : (
 				<>
 					<p>
-						Wangen hat Nein gesagt zur neuen Schul- und Sportanlage «Am
-						Buechberg». Wir haben uns mit viel Herzblut für dieses Projekt
-						eingesetzt. Entsprechend gross ist unsere Enttäuschung über dieses
-						Resultat. Uns ist aber auch bewusst: Das ist
-						Demokratie. Wir respektieren den Entscheid und gratulieren den
-						Gegnerinnen und Gegnern der Vorlage zu ihrem Erfolg.
+						Am 29. November 2026 haben die Stimmberechtigten von Wangen die neue
+						Schul- und Sportanlage «Am Buechberg» abgelehnt. Wir respektieren
+						diesen Entscheid und danken allen, die sich für das Projekt eingesetzt
+						haben.
 					</p>
 					<p>
-						Danke an alle, die abgestimmt haben, und an alle, die diesen Weg mit
-						uns gegangen sind. Besonders danken wir allen, die sich <a
-						href="/unterstuetzer/">mit ihrem Namen und teils mit Foto</a> für das
-						Projekt gezeigt, in den <a href="#eine-minute-fuer-wangen">Videos</a> mitgemacht,
-						Leserbriefe geschrieben, Flyer verteilt, Plakate
-						aufgestellt oder gespendet haben. Euer Engagement hat uns viel
-						bedeutet. 💛
+						Der Bedarf an Schul- und Sportraum bleibt bestehen. Diese Seite bleibt
+						deshalb vorerst online. Hier halten wir fest, wie es nach der
+						Abstimmung weitergeht. Leserbriefe dazu finden Sie unter <a
+						href="/medien/">Medien</a>.
 					</p>
-					<p>
-						Die Probleme sind mit dem Nein nicht verschwunden. Unsere Kinder,
-						Lehrpersonen und Vereine brauchen weiterhin mehr Platz. Nun gilt es,
-						eine Alternative zu finden. Wir hoffen sehr, dass jene, die gegen die
-						Vorlage waren, in den kommenden fünf Jahren genauso anpacken, wie in
-						den vergangenen fünf Jahren an diesem Projekt gearbeitet wurde. Für
-						eine Lösung, die den Bedarf deckt und in Wangen eine Mehrheit findet.
-					</p>
-					<p>
-						Zum Nachlesen: der Beitrag <a
-						href="/dokumente/2026-11-30_Marchanzeiger_Beitrag.png" target="_blank"
-						rel="noopener">«Aus für das Schulhausprojekt»</a> im March-Anzeiger vom
-						30. November 2026.
-					</p>
-					<p>
-						Wir wünschen euch allen eine schöne und besinnliche Adventszeit. 🕯️
-					</p>
-					<p class="vote-result-signature">
-						Für das Pro-Komitee: Philipp Bruhin, Julia Cotti, Nicole Ebnöther,
-						Jonas Küttel und Raphael Seunig
-					</p>
+					{AFTER_VOTE_TIMELINE.length > 0 && (
+						<>
+							<h3 class="vote-timeline-title">Seit der Abstimmung</h3>
+							<ol class="vote-timeline">
+								{AFTER_VOTE_TIMELINE.map((entry) => (
+									<li>
+										<time datetime={entry.date}>{formatDate(entry.date)}</time>
+										<strong>
+											{entry.href ? (
+												<a href={entry.href} target="_blank" rel="noopener">{entry.title}</a>
+											) : (
+												entry.title
+											)}
+										</strong>
+										<p>{entry.text}</p>
+									</li>
+								))}
+							</ol>
+						</>
+					)}
+					<p class="vote-result-signature">Pro-Komitee Schulraum Wangen</p>
 				</>
 			)}
 		</div>
@@ -130,11 +127,12 @@ const formatPercent = (n: number) => n.toFixed(2).replace('.', ',');
 		color: var(--vr-ink);
 	}
 
+	/* No: kept deliberately calm – neutral greys instead of a red alarm banner. */
 	.vote-result.is-no {
-		--vr-bg: #f2bcbc;
-		--vr-accent: #b3212a;
-		--vr-ink: #4a1013;
-		--vr-track: #e38f94;
+		--vr-bg: var(--color-bg-alt);
+		--vr-accent: #5c554d;
+		--vr-ink: var(--color-text);
+		--vr-track: #c9c6c1;
 	}
 
 	.vote-result-badge {
@@ -149,7 +147,7 @@ const formatPercent = (n: number) => n.toFixed(2).replace('.', ',');
 		background: var(--vr-accent);
 	}
 
-	.vote-result h2 {
+	.vote-result h1 {
 		margin-top: 0;
 		color: var(--vr-ink);
 	}
@@ -188,6 +186,50 @@ const formatPercent = (n: number) => n.toFixed(2).replace('.', ',');
 	.vote-result-signature {
 		margin-top: 1.5rem;
 		font-weight: 600;
+	}
+
+	.vote-timeline-title {
+		margin: 2.5rem 0 1.25rem;
+		font-size: 1.6rem;
+		color: var(--vr-ink);
+	}
+
+	/* Vertical timeline: a line on the left, a dot per entry. */
+	.vote-timeline {
+		list-style: none;
+		margin: 0 0 1.5rem;
+		padding: 0 0 0 1.5rem;
+		border-left: 2px solid var(--vr-track);
+	}
+
+	.vote-timeline li {
+		position: relative;
+		padding-bottom: 1.25rem;
+	}
+
+	.vote-timeline li:last-child {
+		padding-bottom: 0;
+	}
+
+	.vote-timeline li::before {
+		content: '';
+		position: absolute;
+		left: calc(-1.5rem - 6px);
+		top: 0.35em;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--vr-accent);
+	}
+
+	.vote-timeline time {
+		display: block;
+		font-size: 0.85rem;
+		color: var(--vr-accent);
+	}
+
+	.vote-timeline p {
+		margin: 0.25rem 0 0;
 	}
 
 	.vote-result p:last-child {

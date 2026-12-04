@@ -1,7 +1,7 @@
 export const SITE_TITLE = 'Pro Schulraum Wangen';
 export const SITE_TAGLINE = 'Weil uns Wangen am Herzen liegt';
 export const SITE_DESCRIPTION =
-	'Wir sind Einwohnerinnen und Einwohner von Wangen SZ, die sich für ein Ja zum Neubau der Schulanlage «Am Buechberg» einsetzen. Argumente und Unterstützer:innen zur Abstimmung vom 29. November 2026.';
+	'Wir sind Einwohnerinnen und Einwohner von Wangen SZ, die sich für ein Ja zum Neubau der Schulanlage «Am Buechberg» eingesetzt haben. Die Vorlage wurde am 29. November 2026 abgelehnt. Hier verfolgen wir, wie es weitergeht.';
 
 export const OFFICIAL_SITE_URL = 'https://schulanlage-wangensz.ch/';
 export const OFFICIAL_SITE_LABEL = 'Offizielle Website der Gemeinde';
@@ -101,8 +101,6 @@ export const RESPONSIBLE_PEOPLE = [
 	},
 ] as const;
 
-export const VOTE_DATE_LABEL = 'Urnenabstimmung: Sonntag, 29. November 2026';
-
 // Vote result shown at the top of the homepage. Hidden while both values are null.
 // After the vote, enter the vote counts and redeploy (npm run deploy):
 // yes/no outcome, percentage, badge and text are all derived from the numbers.
@@ -117,10 +115,37 @@ export const VOTE_RESULT: {
 	turnoutPercent: 68.48,
 };
 
+// Timeline below the vote result: what happens after the vote. Newest last.
+// Only official steps and press articles – reader letters go to the
+// letters collection instead. `href` is optional (e.g. a scanned article).
+export const AFTER_VOTE_TIMELINE: {
+	date: string;
+	title: string;
+	text: string;
+	href?: string;
+}[] = [
+	{
+		date: '2026-11-29',
+		title: 'Urnenabstimmung',
+		text: 'Die Stimmberechtigten lehnen die Schul- und Sportanlage «Am Buechberg» mit 60,75 % Nein-Stimmen ab.',
+	},
+	{
+		date: '2026-11-30',
+		title: 'March-Anzeiger: «Aus für das Schulhausprojekt»',
+		text: 'Bericht zum Resultat mit ersten Reaktionen des Pro-Komitees und der SVP Wangen.',
+		href: '/dokumente/2026-11-30_Marchanzeiger_Beitrag.png',
+	},
+	{
+		date: '2026-12-03',
+		title: 'March-Anzeiger: «Die Herausforderungen bleiben bestehen»',
+		text: 'Gemeindepräsident Christian Holenstein: Der Bedarf an Schulraum bleibt. Gemeinderat und Schule prüfen kurz- und mittelfristige Massnahmen wie Provisorien, organisatorische Anpassungen oder Etappierungen.',
+		href: '/dokumente/2026-12-03_Marchanzeiger_Gemeindepraesident.png',
+	},
+];
+
 export const NAV_LINKS = [
 	{ href: '/', label: 'Start' },
-	{ href: '/argumente/', label: 'Argumente' },
-	{ href: '/abstimmen/', label: 'Abstimmen' },
-	{ href: '/unterstuetzer/', label: 'Unterstützer:innen' },
-	{ href: '/mitmachen/', label: 'Mitmachen' },
+	{ href: '/medien/', label: 'Medien' },
+	{ href: '/rueckblick/', label: 'Rückblick' },
+	{ href: '/kontakt/', label: 'Kontakt' },
 ] as const;

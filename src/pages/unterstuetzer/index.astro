@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import ArchiveNote from '../../components/ArchiveNote.astro';
 import OrganizationBand from '../../components/OrganizationBand.astro';
 import { getSupporters } from '../../lib/supporters';
 
@@ -11,11 +12,13 @@ const { photo: withImage, names: withoutImage, count } = await getSupporters();
 	title="Weil uns Wangen am Herzen liegt"
 	description="Einwohnerinnen und Einwohner von Wangen SZ, die sich für die neue Schulanlage «Am Buechberg» einsetzen."
 >
+	<ArchiveNote />
+
 	<section class="hero">
 		<div class="wrap">
 			<h1>Weil uns Wangen am Herzen liegt</h1>
 			<p class="tagline">
-				{count} Personen aus Wangen und der Umgebung unterstützen das Projekt bereits öffentlich.
+				{count} Personen aus Wangen und der Umgebung haben das Projekt vor der Abstimmung öffentlich unterstützt.
 				Darunter sind Einwohnerinnen und Einwohner, Vereinsmitglieder und Menschen, die die
 				Anlagen nutzen oder sich für eine moderne Infrastruktur einsetzen.
 			</p>
@@ -26,7 +29,7 @@ const { photo: withImage, names: withoutImage, count } = await getSupporters();
 				und offen miteinander zu diskutieren.
 			</p>
 			<div class="button-row">
-				<a class="button primary" href="/mitmachen/">Auch dabei sein</a>
+				<a class="button primary" href="/rueckblick/">Zum Rückblick</a>
 			</div>
 		</div>
 	</section>
@@ -88,8 +91,7 @@ const { photo: withImage, names: withoutImage, count } = await getSupporters();
 			<section class="block">
 				<div class="wrap">
 					<p class="empty-note">
-						Noch keine Unterstützer:innen eingetragen.{' '}
-						<a href="/mitmachen/">Melden Sie sich hier</a>.
+						Keine Unterstützer:innen eingetragen.
 					</p>
 				</div>
 			</section>

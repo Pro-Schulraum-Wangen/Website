@@ -7,7 +7,6 @@ import {
 	NAV_LINKS,
 	OFFICIAL_SITE_URL,
 	OFFICIAL_SITE_LABEL,
-	VOTE_DATE_LABEL,
 	DOCUMENTS,
 	WHATSAPP_CHANNEL_URL,
 	NEWSLETTER_SIGNUP_URL,
@@ -28,7 +27,7 @@ interface Props {
 }
 
 const { title, description = SITE_DESCRIPTION, image } = Astro.props;
-const pageTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} – Ja zur neuen Schulanlage «Am Buechberg»`;
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} – Schulanlage «Am Buechberg»: wie es weitergeht`;
 const currentPath = new URL(Astro.request.url).pathname;
 const canonicalURL = new URL(currentPath, Astro.site);
 
@@ -80,9 +79,6 @@ const ogImageURL = new URL(ogImage.src, Astro.site);
 		<slot name="head" />
 	</head>
 	<body>
-		<div class="vote-banner">
-			{VOTE_DATE_LABEL} — <a href="/argumente/">Weshalb Ja?</a>
-		</div>
 		<header class="site-header">
 			<div class="wrap">
 				<a class="brand" href="/">
@@ -100,7 +96,7 @@ const ogImageURL = new URL(ogImage.src, Astro.site);
 				<nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
 					{
 						NAV_LINKS.map((link) => (
-							<a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+							<a href={link.href} aria-current={currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) ? 'page' : undefined}>
 								{link.label}
 							</a>
 						))
@@ -200,7 +196,7 @@ const ogImageURL = new URL(ogImage.src, Astro.site);
 				<div class="whatsapp-cta-card">
 					<p class="whatsapp-cta-text">
 						<strong>Auf dem Laufenden bleiben.</strong> In unserem WhatsApp-Kanal teilen wir in
-						loser Folge News zur Abstimmung und Einblicke rund um die neue Schulanlage. Oder
+						loser Folge, wie es mit dem Schulraum in Wangen weitergeht. Oder
 						abonnieren Sie unseren Newsletter per E-Mail.
 					</p>
 					<div class="whatsapp-cta-buttons">

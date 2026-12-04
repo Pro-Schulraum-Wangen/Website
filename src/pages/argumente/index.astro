@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import ArchiveNote from '../../components/ArchiveNote.astro';
 import CostOverview from '../../components/CostOverview.astro';
 import { DOCUMENTS } from '../../consts';
 
@@ -905,6 +906,8 @@ const claims: { id: string; claim: string; body: string; image?: typeof situatio
 	title="Argumente"
 	description="Unsere Argumente für ein Ja zum Neubau der Schulanlage «Am Buechberg» in Wangen SZ, eingeordnete Behauptungen und ein Kostenrechner zum Projekt."
 >
+	<ArchiveNote />
+
 	<section class="hero">
 		<div class="wrap narrow">
 			<h1>Unsere Argumente</h1>

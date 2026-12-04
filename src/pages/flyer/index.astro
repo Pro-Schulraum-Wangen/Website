@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArchiveNote from '../../components/ArchiveNote.astro';
 import { CONTACT_EMAIL, DOCUMENTS, FLYER_PICKUP_EMAIL } from '../../consts';
 
 // Sign-ups go to the worker (worker/index.js, /api/flyer) and are stored in
@@ -14,6 +15,8 @@ const MAX_NOTE_LENGTH = 500;
 	title="Flyer Nr. 2 verteilen"
 	description="Helfen Sie mit, den zweiten Flyer zur Schulanlage «Am Buechberg» in Wangen, Nuolen und Siebnen-Wangen zu verteilen. Wählen Sie Ihre Strassen und tragen Sie sich ein."
 >
+	<ArchiveNote />
+
 	<section class="hero">
 		<div class="wrap narrow">
 			<h1>Flyer Nr. 2 verteilen</h1>

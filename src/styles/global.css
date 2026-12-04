@@ -269,15 +269,18 @@ nav.main-nav a[aria-current='page'] {
 }
 
 /* Vote date banner */
-.vote-banner {
-	background: var(--color-brand);
-	color: var(--color-text);
-	text-align: center;
-	font-size: 0.9rem;
-	padding: 0.5rem 1rem;
+/* Notice at the top of archived campaign pages (e.g. /rueckblick/). */
+.archive-note {
+	background: var(--color-bg-alt);
+	font-size: 0.95rem;
+	padding: 0.75rem 0;
 }
 
-.vote-banner a {
+.archive-note p {
+	margin: 0;
+}
+
+.archive-note a {
 	color: var(--color-text);
 	text-decoration: underline;
 }

@@ -1,0 +1,18 @@
+---
+// Short notice at the top of campaign pages that are kept as an archive
+// after the vote on 29 November 2026.
+interface Props {
+	// what this page was, e.g. «unsere Startseite»
+	what?: string;
+}
+const { what = 'diese Seite' } = Astro.props;
+---
+
+<div class="archive-note">
+	<div class="wrap">
+		<p>
+			<strong>Archiv.</strong> So sah {what} im Abstimmungskampf aus. Die Vorlage wurde am
+			29. November 2026 abgelehnt. <a href="/">Zum aktuellen Stand →</a>
+		</p>
+	</div>
+</div>
